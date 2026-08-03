@@ -31,10 +31,10 @@ class Operation extends Model
     {
         return [
             'direction' => OperationDirection::class,
-            'entry_price' => 'decimal:4',
-            'exit_price' => 'decimal:4',
-            'quantity' => 'decimal:4',
-            'fees' => 'decimal:4',
+            'entry_price' => 'decimal:8',
+            'exit_price' => 'decimal:8',
+            'quantity' => 'decimal:8',
+            'fees' => 'decimal:8',
             'opened_at' => 'datetime',
             'closed_at' => 'datetime',
         ];

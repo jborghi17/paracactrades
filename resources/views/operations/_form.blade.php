@@ -22,28 +22,28 @@
 
     <div class="col-md-4">
         <label for="quantity" class="form-label">Cantidad</label>
-        <input type="number" step="0.0001" name="quantity" id="quantity" class="form-control @error('quantity') is-invalid @enderror"
+        <input type="number" step="0.00000001" name="quantity" id="quantity" class="form-control @error('quantity') is-invalid @enderror"
                value="{{ old('quantity', $operation?->quantity) }}">
         @error('quantity')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
 
     <div class="col-md-4">
         <label for="entry_price" class="form-label">Precio de entrada</label>
-        <input type="number" step="0.0001" name="entry_price" id="entry_price" class="form-control @error('entry_price') is-invalid @enderror"
+        <input type="number" step="0.00000001" name="entry_price" id="entry_price" class="form-control @error('entry_price') is-invalid @enderror"
                value="{{ old('entry_price', $operation?->entry_price) }}">
         @error('entry_price')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
 
     <div class="col-md-4">
         <label for="exit_price" class="form-label">Precio de salida <span class="text-muted">(vacío = abierta)</span></label>
-        <input type="number" step="0.0001" name="exit_price" id="exit_price" class="form-control @error('exit_price') is-invalid @enderror"
+        <input type="number" step="0.00000001" name="exit_price" id="exit_price" class="form-control @error('exit_price') is-invalid @enderror"
                value="{{ old('exit_price', $operation?->exit_price) }}">
         @error('exit_price')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
 
     <div class="col-md-4">
         <label for="fees" class="form-label">Comisiones</label>
-        <input type="number" step="0.0001" name="fees" id="fees" class="form-control @error('fees') is-invalid @enderror"
+        <input type="number" step="0.00000001" name="fees" id="fees" class="form-control @error('fees') is-invalid @enderror"
                value="{{ old('fees', $operation?->fees ?? 0) }}">
         @error('fees')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>

@@ -95,7 +95,7 @@ class OperationController extends Controller
             'direction' => ['required', Rule::enum(OperationDirection::class)],
             'entry_price' => ['required', 'numeric', 'min:0'],
             'exit_price' => ['nullable', 'numeric', 'min:0'],
-            'quantity' => ['required', 'numeric', 'min:0.01'],
+            'quantity' => ['required', 'numeric', 'min:0.00000001'],
             'fees' => ['required', 'numeric', 'min:0'],
             'opened_at' => ['required', 'date'],
             'closed_at' => ['nullable', 'date', 'after_or_equal:opened_at'],
