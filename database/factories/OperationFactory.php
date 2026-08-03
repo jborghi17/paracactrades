@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\MarketSession;
 use App\Enums\OperationDirection;
 use App\Models\Operation;
 use App\Models\User;
@@ -24,7 +25,7 @@ class OperationFactory extends Factory
         $exitPrice = max(0.01, $entryPrice + $priceMove);
 
         $openedAt = fake()->dateTimeBetween('-6 months', 'now');
-        $closedAt = (clone $openedAt)->modify('+'.fake()->numberBetween(1, 480).' minutes');
+        $closedAt = (clone $openedAt)->modify('+'.fake()->numberBetween(0, 5).' days');
 
         return [
             'user_id' => User::factory(),
@@ -36,6 +37,7 @@ class OperationFactory extends Factory
             'fees' => fake()->randomFloat(2, 1, 15),
             'opened_at' => $openedAt,
             'closed_at' => $closedAt,
+            'market_session' => fake()->randomElement(MarketSession::cases()),
             'notes' => fake()->boolean(30) ? fake()->sentence() : null,
         ];
     }

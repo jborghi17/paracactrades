@@ -67,6 +67,7 @@
                         <th>P&amp;L neto</th>
                         <th>Apertura</th>
                         <th>Cierre</th>
+                        <th>Sesión</th>
                         <th class="text-end">Acciones</th>
                     </tr>
                 </thead>
@@ -82,8 +83,9 @@
                             <td class="fw-semibold {{ $operation->isClosed() && $operation->net_pnl < 0 ? 'text-danger' : ($operation->isClosed() ? 'text-success' : 'text-muted') }}">
                                 {{ $operation->isClosed() ? number_format($operation->net_pnl, 2) : 'Abierta' }}
                             </td>
-                            <td class="text-muted">{{ $operation->opened_at->format('d/m/Y H:i') }}</td>
-                            <td class="text-muted">{{ $operation->closed_at?->format('d/m/Y H:i') ?? '—' }}</td>
+                            <td class="text-muted">{{ $operation->opened_at->format('d/m/Y') }}</td>
+                            <td class="text-muted">{{ $operation->closed_at?->format('d/m/Y') ?? '—' }}</td>
+                            <td class="text-muted">{{ $operation->market_session?->label() ?? '—' }}</td>
                             <td class="text-end text-nowrap">
                                 <a href="{{ route('operations.edit', $operation) }}" class="btn btn-sm btn-outline-primary">Editar</a>
                                 <form method="POST" action="{{ route('operations.destroy', $operation) }}" class="d-inline" onsubmit="return confirm('¿Borrar esta operación?');">
@@ -95,7 +97,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="10" class="text-center text-muted py-4">No hay operaciones cargadas todavía.</td>
+                            <td colspan="11" class="text-center text-muted py-4">No hay operaciones cargadas todavía.</td>
                         </tr>
                     @endforelse
                 </tbody>

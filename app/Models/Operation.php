@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\MarketSession;
 use App\Enums\OperationDirection;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -24,6 +25,7 @@ class Operation extends Model
         'fees',
         'opened_at',
         'closed_at',
+        'market_session',
         'notes',
     ];
 
@@ -31,12 +33,13 @@ class Operation extends Model
     {
         return [
             'direction' => OperationDirection::class,
+            'market_session' => MarketSession::class,
             'entry_price' => 'decimal:8',
             'exit_price' => 'decimal:8',
             'quantity' => 'decimal:8',
             'fees' => 'decimal:8',
-            'opened_at' => 'datetime',
-            'closed_at' => 'datetime',
+            'opened_at' => 'date',
+            'closed_at' => 'date',
         ];
     }
 

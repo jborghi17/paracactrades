@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\MarketSession;
 use App\Enums\OperationDirection;
 use App\Models\Operation;
 use Illuminate\Http\Request;
@@ -41,6 +42,7 @@ class OperationController extends Controller
     {
         return view('operations.create', [
             'directions' => OperationDirection::cases(),
+            'marketSessions' => MarketSession::cases(),
         ]);
     }
 
@@ -60,6 +62,7 @@ class OperationController extends Controller
         return view('operations.edit', [
             'operation' => $operation,
             'directions' => OperationDirection::cases(),
+            'marketSessions' => MarketSession::cases(),
         ]);
     }
 
@@ -99,6 +102,7 @@ class OperationController extends Controller
             'fees' => ['required', 'numeric', 'min:0'],
             'opened_at' => ['required', 'date'],
             'closed_at' => ['nullable', 'date', 'after_or_equal:opened_at'],
+            'market_session' => ['nullable', Rule::enum(MarketSession::class)],
             'notes' => ['nullable', 'string', 'max:2000'],
         ]);
 

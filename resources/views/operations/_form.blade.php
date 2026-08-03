@@ -48,18 +48,31 @@
         @error('fees')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
 
-    <div class="col-md-6">
-        <label for="opened_at" class="form-label">Fecha/hora de apertura</label>
-        <input type="datetime-local" name="opened_at" id="opened_at" class="form-control @error('opened_at') is-invalid @enderror"
-               value="{{ old('opened_at', $operation?->opened_at?->format('Y-m-d\TH:i')) }}">
+    <div class="col-md-4">
+        <label for="opened_at" class="form-label">Fecha de apertura</label>
+        <input type="date" name="opened_at" id="opened_at" class="form-control @error('opened_at') is-invalid @enderror"
+               value="{{ old('opened_at', $operation?->opened_at?->format('Y-m-d')) }}">
         @error('opened_at')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
 
-    <div class="col-md-6">
-        <label for="closed_at" class="form-label">Fecha/hora de cierre</label>
-        <input type="datetime-local" name="closed_at" id="closed_at" class="form-control @error('closed_at') is-invalid @enderror"
-               value="{{ old('closed_at', $operation?->closed_at?->format('Y-m-d\TH:i')) }}">
+    <div class="col-md-4">
+        <label for="closed_at" class="form-label">Fecha de cierre</label>
+        <input type="date" name="closed_at" id="closed_at" class="form-control @error('closed_at') is-invalid @enderror"
+               value="{{ old('closed_at', $operation?->closed_at?->format('Y-m-d')) }}">
         @error('closed_at')<div class="invalid-feedback">{{ $message }}</div>@enderror
+    </div>
+
+    <div class="col-md-4">
+        <label for="market_session" class="form-label">Sesión de mercado</label>
+        <select name="market_session" id="market_session" class="form-select @error('market_session') is-invalid @enderror">
+            <option value="">Sin especificar</option>
+            @foreach ($marketSessions as $option)
+                <option value="{{ $option->value }}" @selected(old('market_session', $operation?->market_session?->value) === $option->value)>
+                    {{ $option->label() }}
+                </option>
+            @endforeach
+        </select>
+        @error('market_session')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
 
     <div class="col-12">

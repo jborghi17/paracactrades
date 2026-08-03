@@ -41,8 +41,8 @@ class OperationsControllerTest extends TestCase
             'exit_price' => 110,
             'quantity' => 10,
             'fees' => 5,
-            'opened_at' => '2026-01-05T09:00',
-            'closed_at' => '2026-01-05T10:00',
+            'opened_at' => '2026-01-05',
+            'closed_at' => '2026-01-05',
         ]);
 
         $response->assertRedirect('/operations');
@@ -63,7 +63,7 @@ class OperationsControllerTest extends TestCase
             'exit_price' => 110,
             'quantity' => 10,
             'fees' => 5,
-            'opened_at' => '2026-01-05T09:00',
+            'opened_at' => '2026-01-05',
         ]);
 
         $response->assertSessionHasErrors('exit_price');
@@ -82,8 +82,8 @@ class OperationsControllerTest extends TestCase
             'exit_price' => (float) $operation->exit_price,
             'quantity' => (float) $operation->quantity,
             'fees' => (float) $operation->fees,
-            'opened_at' => $operation->opened_at->format('Y-m-d\TH:i'),
-            'closed_at' => $operation->closed_at->format('Y-m-d\TH:i'),
+            'opened_at' => $operation->opened_at->format('Y-m-d'),
+            'closed_at' => $operation->closed_at->format('Y-m-d'),
         ]);
 
         $response->assertRedirect('/operations');
