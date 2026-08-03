@@ -28,6 +28,22 @@
             font-weight: 900;
             font-style: normal;
         }
+
+        .btn-inicio {
+            padding: 0.6rem 2rem;
+            border-radius: 50px;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            background-color: transparent;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-inicio:hover {
+            background-color: #d4af37;
+            color: #1a1a1a;
+        }
     </style>
 </head>
 
@@ -45,10 +61,10 @@
 
             <div>
                 @auth
-                <a href="{{ route('dashboard') }}" class="btn btn-primary">Ir al dashboard</a>
+                <a href="{{ route('dashboard') }}" class="btn btn-inicio">Ir al dashboard</a>
                 @else
-                <a href="{{ route('login') }}" class="btn btn-primary me-2">Ingresar</a>
-                <a href="{{ route('register') }}" class="btn btn-outline-light">Registrarse</a>
+                <a href="{{ route('login') }}" class="btn btn-inicio me-2">Ingresar</a>
+                <a href="{{ route('register') }}" class="btn btn-inicio">Registrarse</a>
                 @endauth
             </div>
         </div>
