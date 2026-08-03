@@ -29,16 +29,24 @@
 
     <div class="col-md-4">
         <label for="entry_price" class="form-label">Precio de entrada</label>
-        <input type="number" step="0.00000001" name="entry_price" id="entry_price" class="form-control @error('entry_price') is-invalid @enderror"
-               value="{{ old('entry_price', $operation?->entry_price) }}">
-        @error('entry_price')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        <div class="input-group">
+            <input type="number" step="0.00000001" name="entry_price" id="entry_price" class="form-control @error('entry_price') is-invalid @enderror"
+                   value="{{ old('entry_price', $operation?->entry_price) }}">
+            <button type="button" class="btn btn-outline-secondary btn-buscar-precio" data-target="entry_price">Buscar precio</button>
+        </div>
+        <div id="entry_price-status" class="form-text"></div>
+        @error('entry_price')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
     </div>
 
     <div class="col-md-4">
         <label for="exit_price" class="form-label">Precio de salida <span class="text-muted">(vacío = abierta)</span></label>
-        <input type="number" step="0.00000001" name="exit_price" id="exit_price" class="form-control @error('exit_price') is-invalid @enderror"
-               value="{{ old('exit_price', $operation?->exit_price) }}">
-        @error('exit_price')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        <div class="input-group">
+            <input type="number" step="0.00000001" name="exit_price" id="exit_price" class="form-control @error('exit_price') is-invalid @enderror"
+                   value="{{ old('exit_price', $operation?->exit_price) }}">
+            <button type="button" class="btn btn-outline-secondary btn-buscar-precio" data-target="exit_price">Buscar precio</button>
+        </div>
+        <div id="exit_price-status" class="form-text"></div>
+        @error('exit_price')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
     </div>
 
     <div class="col-md-4">
@@ -73,3 +81,44 @@
     <button type="submit" class="btn btn-primary">Guardar</button>
     <a href="{{ route('operations.index') }}" class="btn btn-secondary">Cancelar</a>
 </div>
+
+<script>
+    document.querySelectorAll('.btn-buscar-precio').forEach(function (button) {
+        button.addEventListener('click', async function () {
+            const symbolInput = document.getElementById('symbol');
+            const priceInput = document.getElementById(button.dataset.target);
+            const status = document.getElementById(button.dataset.target + '-status');
+            const symbol = symbolInput.value.trim();
+
+            if (! symbol) {
+                status.textContent = 'Escribí un símbolo primero.';
+                status.className = 'form-text text-danger';
+                return;
+            }
+
+            button.disabled = true;
+            status.textContent = 'Buscando...';
+            status.className = 'form-text text-muted';
+
+            try {
+                const response = await fetch('{{ route('crypto-price.show') }}?symbol=' + encodeURIComponent(symbol));
+                const data = await response.json();
+
+                if (! response.ok) {
+                    status.textContent = data.error || 'No se pudo obtener el precio.';
+                    status.className = 'form-text text-danger';
+                    return;
+                }
+
+                priceInput.value = data.price;
+                status.textContent = 'Precio actual: ' + data.price + ' USD';
+                status.className = 'form-text text-success';
+            } catch (e) {
+                status.textContent = 'Error de conexión al buscar el precio.';
+                status.className = 'form-text text-danger';
+            } finally {
+                button.disabled = false;
+            }
+        });
+    });
+</script>
