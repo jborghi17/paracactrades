@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container">
-    <h2 class="mb-4">Dashboard</h2>
+    <h2 class="mb-4 page-title-cinzel">Dashboard</h2>
 
     <div class="row g-3 mb-4">
         <div class="col-6 col-md-3">
@@ -174,8 +174,8 @@
                     datasets: [{
                         label: 'Equity acumulada',
                         data: equityCurve,
-                        borderColor: 'rgb(13,110,253)',
-                        backgroundColor: 'rgba(13,110,253,0.1)',
+                        borderColor: 'rgb(212,175,55)',
+                        backgroundColor: 'rgba(212,175,55,0.15)',
                         fill: true,
                         tension: 0.2,
                     }],
