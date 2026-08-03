@@ -10,6 +10,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .cinzel-decorative-regular {
+            font-family: "Cinzel Decorative", serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        .cinzel-decorative-bold {
+            font-family: "Cinzel Decorative", serif;
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        .cinzel-decorative-black {
+            font-family: "Cinzel Decorative", serif;
+            font-weight: 900;
+            font-style: normal;
+        }
+    </style>
 </head>
 
 <body>
@@ -19,7 +38,7 @@
         <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0, 0, 0, 0.55);"></div>
 
         <div class="position-relative">
-            <h1 class="mb-3 display-3" style="font-family: 'Cinzel Decorative', serif; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;">
+            <h1 class="mb-3 display-3 cinzel-decorative-black" style="letter-spacing: 0.05em; text-transform: uppercase;">
                 {{ config('app.name', 'ParacTrades') }}
             </h1>
             <p class="mb-4">Registro diario de operaciones de futuros y cálculo de P&amp;L.</p>
