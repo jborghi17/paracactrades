@@ -7,17 +7,24 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 </head>
 <body>
-    <div class="d-flex flex-column align-items-center justify-content-center vh-100 text-center">
-        <h1 class="mb-3">{{ config('app.name', 'ParacTrades') }}</h1>
-        <p class="text-muted mb-4">Registro diario de operaciones de futuros y cálculo de P&amp;L.</p>
+    <div
+        class="d-flex flex-column align-items-center justify-content-center vh-100 text-center text-white position-relative"
+        style="background-image: url('{{ asset('images/imagen-inicio.jpg') }}'); background-size: cover; background-position: center;"
+    >
+        <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0, 0, 0, 0.55);"></div>
 
-        <div>
-            @auth
-                <a href="{{ route('dashboard') }}" class="btn btn-primary">Ir al dashboard</a>
-            @else
-                <a href="{{ route('login') }}" class="btn btn-primary me-2">Ingresar</a>
-                <a href="{{ route('register') }}" class="btn btn-outline-secondary">Registrarse</a>
-            @endauth
+        <div class="position-relative">
+            <h1 class="mb-3">{{ config('app.name', 'ParacTrades') }}</h1>
+            <p class="mb-4">Registro diario de operaciones de futuros y cálculo de P&amp;L.</p>
+
+            <div>
+                @auth
+                    <a href="{{ route('dashboard') }}" class="btn btn-primary">Ir al dashboard</a>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-primary me-2">Ingresar</a>
+                    <a href="{{ route('register') }}" class="btn btn-outline-light">Registrarse</a>
+                @endauth
+            </div>
         </div>
     </div>
 </body>
