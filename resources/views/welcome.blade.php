@@ -64,7 +64,7 @@
                 <a href="{{ route('dashboard') }}" class="btn btn-inicio">Ir al dashboard</a>
                 @else
                 <a href="{{ route('login') }}" class="btn btn-inicio me-2">Ingresar</a>
-                <!-- <a href="{{ route('register') }}" class="btn btn-inicio">Registrarse</a> -->
+                
                 @endauth
             </div>
         </div>
