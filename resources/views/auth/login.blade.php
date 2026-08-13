@@ -42,9 +42,5 @@
                 <a href="{{ route('password.request') }}">{{ __('Forgot Your Password?') }}</a>
             </div>
         @endif
-
-        <div class="text-center mt-2">
-            <a href="{{ route('register') }}">{{ __('¿No tenés cuenta? Registrate') }}</a>
-        </div>
     </form>
 @endsection

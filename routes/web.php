@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome');
 
-Auth::routes();
+Auth::routes(['register' => false]);
 
 Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
